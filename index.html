@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Arte, pasión y dedicación al servicio de tu imagen. W. Wilfredo Chacón — salón de lujo en Cali, Colombia. Maquillaje, peinados, novias, asesoría de imagen." />
+  <meta name="keywords" content="peluquería Cali, maquillaje novias Cali, peinados Cali, salón de lujo Cali, Wilfredo Chacón" />
+  <title>W. Wilfredo Chacón Peluquerías — Salón de Lujo en Cali</title>
+
+  <!-- Favicon: W verde -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%238DC63F'/><text x='16' y='24' font-family='Arial' font-size='22' font-weight='bold' text-anchor='middle' fill='white'>W</text></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --bg:           #f2f0ed;
+      --bg-2:         #e8e4df;
+      --bg-dark:      #4a4a4a;
+      --bg-dark-2:    #3c3c3c;
+      --paper:        #ffffff;
+      --ink:          #1c1c1c;
+      --ink-soft:     #3a3a3a;
+      --ink-mute:     #7a7a7a;
+      --beige:        #d4c5a9;
+      --beige-light:  #ede6d8;
+      --beige-dark:   #b8a98a;
+      --green:        #8DC63F;
+      --green-light:  #9fd44d;
+      --green-soft:   rgba(141,198,63,.10);
+      --grey-1:       #9b9b9b;
+      --grey-2:       #6e6e6e;
+      --grey-3:       #454545;
+      --line:         rgba(28,28,28,.10);
+      --glass-bg:     rgba(255,255,255,.55);
+      --glass-border: rgba(255,255,255,.70);
+      --shadow-sm:    0 2px 16px rgba(0,0,0,.07);
+      --shadow-md:    0 8px 40px rgba(0,0,0,.12);
+      --shadow-lg:    0 20px 60px rgba(0,0,0,.16);
+      --ease-out:     cubic-bezier(.22,1,.36,1);
+      --ff-display:   'Cormorant Garamond', Georgia, serif;
+      --ff-body:      'Inter', system-ui, sans-serif;
+      --nav-h:        84px;
+      --wa-green:     #25D366;
+    }
+
+    /* ─── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--ff-body); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── REVEAL ─────────────────────────────────────── */
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+    .reveal.is-visible { opacity:1; transform:translateY(0); }
+    .reveal[data-split] { opacity:1; transform:none; }
+    .reveal-delay-1 { transition-delay:.1s; }
+    .reveal-delay-2 { transition-delay:.2s; }
+    .reveal-delay-3 { transition-delay:.3s; }
+    .reveal-delay-4 { transition-delay:.4s; }
+    .reveal-delay-5 { transition-delay:.5s; }
+
+    /* ─── CURSOR ─────────────────────────────────────── */
+    .cursor { position:fixed; top:0; left:0; pointer-events:none; z-index:9999; opacity:0; transition:opacity .25s; display:none; }
+    .cursor.is-ready { opacity:1; }
+    @media(hover:hover) and (pointer:fine) { .cursor { display:block; } }
+    .cursor-dot { position:fixed; top:0; left:0; width:6px; height:6px; margin:-3px; background:var(--green); border-radius:50%; will-change:transform; }
+    .cursor-ring { position:fixed; top:0; left:0; width:34px; height:34px; margin:-17px; border:1.5px solid var(--green); border-radius:50%; will-change:transform; transition:width .35s var(--ease-out), height .35s var(--ease-out), margin .35s var(--ease-out), border-color .35s; }
+    .cursor.is-interactive .cursor-ring { width:52px; height:52px; margin:-26px; border-color:var(--beige-dark); }
+    .has-cursor, .has-cursor a, .has-cursor button { cursor:none; }
+
+    /* ─── SPLASH ─────────────────────────────────────── */
+    #splash { position:fixed; inset:0; z-index:1000; background:#3c3c3c; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1.5rem; animation:splashFade 4.2s forwards; }
+    @keyframes splashFade { 0%{opacity:1;pointer-events:all} 78%{opacity:1} 100%{opacity:0;pointer-events:none} }
+    .splash-logo { width:220px; opacity:0; animation:fadeUp .8s .3s var(--ease-out) forwards; }
+    .splash-line { width:0; height:1px; background:var(--green); animation:lineGrow .9s .8s var(--ease-out) forwards; }
+    .splash-tagline { font-family:var(--ff-display); font-style:italic; font-size:1rem; color:var(--beige); letter-spacing:.1em; opacity:0; animation:fadeUp .7s 1.2s var(--ease-out) forwards; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes lineGrow { from{width:0} to{width:120px} }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    #nav { position:fixed; top:0; left:0; right:0; z-index:500; height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; padding:0 3rem; transition:background .5s, box-shadow .5s; }
+    #nav.scrolled { background:rgba(60,60,60,.93); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 1px 0 rgba(255,255,255,.08); }
+    .nav-logo { height:68px; width:auto; }
+    .nav-links { display:flex; align-items:center; gap:2.5rem; }
+    .nav-links a { font-size:.78rem; font-weight:400; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.85); position:relative; transition:color .3s; }
+    #nav.scrolled .nav-links a { color:rgba(255,255,255,.85); }
+    .nav-links a::after { content:''; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:var(--green); transition:width .35s var(--ease-out); }
+    .nav-links a:hover { color:var(--green); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-cta { background:var(--green) !important; color:#fff !important; padding:.55rem 1.4rem; border-radius:2px; font-size:.75rem !important; letter-spacing:.12em; transition:background .3s, transform .25s var(--ease-out) !important; }
+    .nav-cta::after { display:none !important; }
+    .nav-cta:hover { background:var(--green-light) !important; transform:translateY(-1px); }
+    .nav-toggle { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:.4rem; }
+    .nav-toggle span { display:block; width:24px; height:1.5px; background:#fff; transition:.3s; }
+
+    /* ─── MOBILE NAV ─────────────────────────────────── */
+    #mobile-nav { position:fixed; inset:0; background:#3c3c3c; z-index:499; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.5rem; transform:translateX(100%); transition:transform .5s var(--ease-out); }
+    #mobile-nav.open { transform:translateX(0); }
+    #mobile-nav a { font-family:var(--ff-display); font-size:2.2rem; font-weight:300; color:var(--paper); }
+    #mobile-nav a:hover { color:var(--green); }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    #hero { min-height:100vh; background:linear-gradient(160deg, #3c3c3c 0%, #484848 50%, #383838 100%); display:flex; align-items:center; position:relative; overflow:hidden; }
+    .hero-grain { position:absolute; inset:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); opacity:.6; }
+    /* subtle animated mesh */
+    .hero-mesh { position:absolute; inset:0; pointer-events:none;
+      background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(141,198,63,.07) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 80% at 20% 80%, rgba(212,197,169,.05) 0%, transparent 50%);
+      animation: meshPulse 8s ease-in-out infinite alternate; }
+    @keyframes meshPulse { 0%{opacity:.6} 100%{opacity:1} }
+    .hero-inner { position:relative; z-index:2; padding:0 3rem; max-width:860px; margin:0 auto; padding-top:var(--nav-h); width:100%; }
+    .hero-meta { display:flex; align-items:center; gap:.7rem; color:var(--beige); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; margin-bottom:2rem; opacity:0; animation:fadeUp .7s 1.8s var(--ease-out) forwards; }
+    .hero-meta .dot { width:6px; height:6px; border-radius:50%; background:var(--green); flex-shrink:0; animation:pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.6);opacity:.6} }
+    .hero-title { font-family:var(--ff-display); font-size:clamp(3rem,7vw,6rem); font-weight:300; line-height:1.05; color:var(--paper); opacity:0; animation:fadeUp .9s 2s var(--ease-out) forwards; }
+    .hero-title em { font-style:italic; color:var(--green); display:block; }
+    .hero-sub { margin-top:1.5rem; font-size:1rem; font-weight:300; color:var(--grey-1); max-width:480px; line-height:1.7; opacity:0; animation:fadeUp .7s 2.3s var(--ease-out) forwards; }
+    .hero-actions { margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap; opacity:0; animation:fadeUp .7s 2.6s var(--ease-out) forwards; }
+    .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 2rem; font-size:.78rem; font-weight:400; letter-spacing:.12em; text-transform:uppercase; border:none; cursor:pointer; transition:all .35s var(--ease-out); font-family:var(--ff-body); }
+    .btn-primary { background:var(--green); color:#fff; border-radius:2px; }
+    .btn-primary:hover { background:var(--green-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(141,198,63,.3); }
+    .btn-ghost { background:transparent; color:var(--beige); border:1px solid rgba(212,197,169,.4); border-radius:2px; }
+    .btn-ghost:hover { border-color:var(--beige); background:rgba(212,197,169,.08); }
+    .hero-scroll { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5rem; color:var(--grey-1); font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; animation:bounce 2.5s 3.5s ease-in-out infinite; }
+    .hero-scroll-line { width:1px; height:40px; background:linear-gradient(to bottom, var(--grey-1), transparent); }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+    .hero-stats { position:absolute; right:3rem; bottom:3rem; z-index:2; display:flex; flex-direction:column; gap:1.5rem; text-align:right; opacity:0; animation:fadeUp .7s 2.8s var(--ease-out) forwards; }
+    .hero-stat-num { font-family:var(--ff-display); font-size:2.6rem; font-weight:300; color:var(--paper); line-height:1; }
+    .hero-stat-num span { color:var(--green); }
+    .hero-stat-label { font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--grey-1); }
+
+    /* ─── SECTIONS ───────────────────────────────────── */
+    .section-wrap { max-width:1300px; margin:0 auto; }
+    .section-label { display:flex; align-items:center; gap:.8rem; font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--green); margin-bottom:1.2rem; }
+    .section-label::before { content:''; width:32px; height:1px; background:var(--green); flex-shrink:0; }
+    .section-title { font-family:var(--ff-display); font-size:clamp(2.2rem,4vw,3.8rem); font-weight:300; line-height:1.1; color:var(--ink); }
+    .section-title em { font-style:italic; color:var(--grey-2); }
+    .section-title.light { color:var(--paper); }
+    .section-title.light em { color:var(--beige); }
+
+    /* ─── SOBRE ──────────────────────────────────────── */
+    #sobre { padding:7rem 3rem; background:var(--bg); }
+    .sobre-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .text-body { margin-top:1.5rem; font-size:1rem; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+    .pillar-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2.5rem; }
+    .pillar { background:var(--glass-bg); backdrop-filter:blur(12px); border:1px solid var(--glass-border); border-radius:4px; padding:1.4rem; transition:transform .4s var(--ease-out), box-shadow .4s; }
+    .pillar:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+    .pillar-icon { font-size:1.3rem; margin-bottom:.6rem; }
+    .pillar-title { font-family:var(--ff-display); font-size:1.15rem; font-weight:400; color:var(--ink); }
+    .pillar-text { font-size:.82rem; color:var(--ink-mute); line-height:1.7; margin-top:.3rem; }
+    .sobre-img-col { position:relative; }
+    .sobre-img-wrap { aspect-ratio:4/5; border-radius:4px; overflow:hidden; box-shadow:var(--shadow-lg); background-size:cover; background-position:center 20%; }
+    .sobre-badge { position:absolute; bottom:-1.5rem; left:-1.5rem; background:var(--green); color:#fff; padding:1.5rem; border-radius:4px; box-shadow:var(--shadow-md); }
+    .sobre-badge-num { font-family:var(--ff-display); font-size:2.8rem; font-weight:300; line-height:1; }
+    .sobre-badge-text { font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; opacity:.85; margin-top:.3rem; }
+
+
+    /* ─── HERO BG PARALLAX ───────────────────────────── */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1800&q=80&auto=format&fit=crop');
+      background-size: cover; background-position: center 30%;
+      opacity: .12;
+      will-change: transform;
+      transition: transform 0s linear;
+    }
+    /* Vignette — oscurece bordes para profundidad */
+    .hero-vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background:
+        radial-gradient(ellipse 110% 90% at 50% 50%,
+          transparent 35%,
+          rgba(20,20,20,.45) 75%,
+          rgba(10,10,10,.75) 100%);
+    }
+    /* Overlay de color — toque beige-verde muy sutil en diagonal */
+    .hero-color-wash {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background:
+        linear-gradient(135deg,
+          rgba(141,198,63,.04) 0%,
+          transparent 45%,
+          rgba(212,197,169,.04) 100%);
+    }
+
+    /* ─── STATS BAR ──────────────────────────────────── */
+    #stats { background:var(--bg-dark-2); padding:3.5rem 3rem; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; text-align:center; }
+    .stat-item { }
+    .stat-num { font-family:var(--ff-display); font-size:3rem; font-weight:300; color:var(--paper); line-height:1; }
+    .stat-num span { color:var(--green); }
+    .stat-label { font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--grey-1); margin-top:.5rem; }
+    .stat-divider { width:1px; background:rgba(255,255,255,.08); display:none; }
+
+    /* ─── SERVICIOS ──────────────────────────────────── */
+    #servicios { background:#404040; padding:6rem 3rem; }
+    #servicios .section-label { color:var(--beige); }
+    #servicios .section-label::before { background:var(--beige); }
+    .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; margin-top:3.5rem; }
+    .service-card { position:relative; border-radius:4px; overflow:hidden; aspect-ratio:3/4; cursor:pointer; transition:transform .5s var(--ease-out), box-shadow .5s; }
+    .service-card:hover { transform:translateY(-8px) scale(1.02); box-shadow:0 24px 48px rgba(0,0,0,.4); }
+    .service-card-bg { position:absolute; inset:0; background-size:cover; background-position:center; transition:transform .8s var(--ease-out), filter .5s; }
+    .service-card:hover .service-card-bg { transform:scale(1.08); filter:saturate(1.15); }
+    .service-card-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,.88) 0%, rgba(10,10,10,.15) 60%, transparent 100%); transition:opacity .4s; }
+    .service-card:hover .service-card-overlay { opacity:.92; }
+    .service-card-body { position:absolute; bottom:0; left:0; right:0; padding:1.6rem 1.4rem; }
+    .service-card-num { font-size:.62rem; letter-spacing:.22em; color:var(--green); text-transform:uppercase; }
+    .service-card-title { font-family:var(--ff-display); font-size:1.4rem; font-weight:300; color:#fff; margin-top:.25rem; line-height:1.2; }
+    .service-card-desc { font-size:.75rem; color:rgba(255,255,255,.6); margin-top:.4rem; line-height:1.5; max-height:0; overflow:hidden; transition:max-height .4s var(--ease-out); }
+    .service-card:hover .service-card-desc { max-height:80px; }
+    .service-card-arrow { display:inline-flex; align-items:center; gap:.4rem; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-top:.6rem; opacity:0; transform:translateX(-8px); transition:opacity .4s, transform .4s var(--ease-out); }
+    .service-card:hover .service-card-arrow { opacity:1; transform:translateX(0); }
+
+    /* ─── MARQUEE ────────────────────────────────────── */
+    .marquee-section { background:var(--green); padding:1.2rem 0; overflow:hidden; }
+    .marquee-track { display:flex; gap:3rem; align-items:center; animation:marqueeScroll 22s linear infinite; white-space:nowrap; width:max-content; }
+    .marquee-track:hover { animation-play-state:paused; }
+    @keyframes marqueeScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-item { display:flex; align-items:center; gap:.8rem; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.9); font-weight:400; }
+    .marquee-dot { width:4px; height:4px; background:rgba(255,255,255,.5); border-radius:50%; flex-shrink:0; }
+
+    /* ─── GALERIA ────────────────────────────────────── */
+    #galeria { background:var(--bg-2); padding:6rem 3rem; }
+    .gallery-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:3rem; flex-wrap:wrap; gap:1rem; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto; gap:1rem; }
+    .gallery-item { border-radius:4px; overflow:hidden; position:relative; cursor:pointer; transition:transform .5s var(--ease-out), box-shadow .5s; background-size:cover; background-position:center; }
+    .gallery-item:hover { transform:scale(1.02); box-shadow:var(--shadow-lg); }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease-out), filter .5s; }
+    .gallery-item:hover img { transform:scale(1.06); filter:saturate(1.1) brightness(1.05); }
+    .gallery-item.large { grid-row:span 2; }
+    .gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(30,30,30,.65) 0%, transparent 55%); opacity:0; transition:opacity .4s; display:flex; align-items:flex-end; padding:1.2rem; }
+    .gallery-item:hover .gallery-overlay { opacity:1; }
+    .gallery-tag { font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.9); }
+    /* video strip */
+    .video-strip { margin-top:1rem; display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; }
+    .video-card { border-radius:4px; overflow:hidden; position:relative; aspect-ratio:16/9; background:#404040; transition:transform .4s var(--ease-out); }
+    .video-card:hover { transform:scale(1.02); }
+    .video-card iframe { width:100%; height:100%; border:0; }
+    .video-card-label { position:absolute; bottom:.8rem; left:.8rem; background:rgba(0,0,0,.55); backdrop-filter:blur(8px); color:#fff; font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; padding:.4rem .7rem; border-radius:2px; pointer-events:none; }
+    .social-bar { margin-top:1rem; background:#404040; border-radius:4px; padding:1.8rem 2rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .social-bar-title { font-family:var(--ff-display); font-size:1.5rem; font-weight:300; color:var(--paper); line-height:1.2; }
+    .social-bar-links { display:flex; gap:.8rem; flex-wrap:wrap; }
+
+    /* ─── EQUIPO ─────────────────────────────────────── */
+    #equipo { background:var(--bg); padding:6rem 3rem; }
+    .equipo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:3.5rem; }
+    .equipo-card { background:var(--glass-bg); backdrop-filter:blur(16px); border:1px solid var(--glass-border); border-radius:4px; overflow:hidden; transition:transform .4s var(--ease-out), box-shadow .4s; }
+    .equipo-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-md); }
+    .equipo-card-img { aspect-ratio:4/5; overflow:hidden; min-height:240px; }
+    .equipo-bg-img { width:100%; height:100%; min-height:240px; }
+    .equipo-card-body { padding:1.5rem; }
+    .equipo-card-name { font-family:var(--ff-display); font-size:1.4rem; font-weight:400; color:var(--ink); }
+    .equipo-card-role { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--green); margin-top:.3rem; }
+    .equipo-card-bio { font-size:.83rem; color:var(--ink-mute); line-height:1.7; margin-top:.8rem; }
+
+    /* ─── CLUB W ─────────────────────────────────────── */
+    #club { background:linear-gradient(135deg, #3a3a3a 0%, #2e3a30 100%); padding:7rem 3rem; position:relative; overflow:hidden; }
+    #club::before { content:''; position:absolute; top:-30%; right:-15%; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(141,198,63,.10) 0%, transparent 70%); pointer-events:none; }
+    #club .section-label { justify-content:center; color:var(--beige); }
+    #club .section-label::before { background:var(--beige); }
+    .club-inner { max-width:1100px; margin:0 auto; text-align:center; position:relative; z-index:1; }
+    .club-desc { font-size:1rem; font-weight:300; color:var(--grey-1); line-height:1.8; margin:1.5rem auto 0; max-width:600px; }
+    .club-tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+    .club-tier { border-radius:4px; padding:2rem 1.8rem; text-align:left; position:relative; transition:transform .4s var(--ease-out), box-shadow .4s; }
+    .club-tier:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,.3); }
+    .club-tier.silver { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.10); }
+    .club-tier.gold { background:rgba(141,198,63,.08); border:1px solid rgba(141,198,63,.25); }
+    .club-tier.platinum { background:rgba(212,197,169,.07); border:1px solid rgba(212,197,169,.2); }
+    .club-tier-badge { display:inline-flex; align-items:center; gap:.5rem; font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; padding:.35rem .9rem; border-radius:20px; margin-bottom:1.2rem; font-weight:500; }
+    .club-tier.silver .club-tier-badge { background:rgba(155,155,155,.15); color:var(--grey-1); }
+    .club-tier.gold .club-tier-badge { background:rgba(141,198,63,.15); color:var(--green); }
+    .club-tier.platinum .club-tier-badge { background:rgba(212,197,169,.15); color:var(--beige); }
+    .club-tier-name { font-family:var(--ff-display); font-size:1.6rem; font-weight:300; color:var(--paper); }
+    .club-tier-price { margin-top:.5rem; font-size:.8rem; color:var(--grey-1); }
+    .club-tier-benefits { margin-top:1.2rem; display:flex; flex-direction:column; gap:.6rem; }
+    .club-tier-benefit { display:flex; align-items:flex-start; gap:.6rem; font-size:.82rem; color:rgba(255,255,255,.7); line-height:1.5; }
+    .club-tier-benefit::before { content:'✓'; color:var(--green); font-weight:600; flex-shrink:0; margin-top:.05rem; }
+    .club-tier.gold .club-tier-benefit::before { color:var(--green); }
+    .club-tier.platinum .club-tier-benefit::before { color:var(--beige); }
+    .club-cta { margin-top:3rem; }
+
+    /* ─── TESTIMONIOS ────────────────────────────────── */
+    #testimonios { background:var(--bg); padding:6rem 3rem; }
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+    .testi-card { background:var(--glass-bg); backdrop-filter:blur(12px); border:1px solid var(--glass-border); border-radius:4px; padding:2rem; position:relative; transition:transform .4s var(--ease-out), box-shadow .4s; }
+    .testi-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+    .testi-card::before { content:'\201C'; font-family:var(--ff-display); font-size:5rem; line-height:1; color:var(--green); opacity:.15; position:absolute; top:1rem; right:1.5rem; }
+    .testi-stars { color:var(--green); font-size:.9rem; letter-spacing:.08em; }
+    .testi-text { font-size:.9rem; color:var(--ink-soft); line-height:1.8; margin-top:.8rem; font-style:italic; font-family:var(--ff-display); font-weight:300; }
+    .testi-author { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-mute); margin-top:1.2rem; }
+    .testi-source { font-size:.65rem; color:var(--green); margin-top:.2rem; }
+
+    /* ─── CONTACTO ───────────────────────────────────── */
+    #contacto { background:var(--bg-2); padding:6rem 3rem; }
+    .contacto-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .contact-info-item { display:flex; gap:1rem; align-items:flex-start; margin-top:2rem; }
+    .contact-info-icon { width:42px; height:42px; background:var(--green-soft); border:1px solid rgba(141,198,63,.2); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--green); font-size:1.1rem; flex-shrink:0; }
+    .contact-info-label { font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--green); }
+    .contact-info-value { font-size:.9rem; color:var(--ink-soft); margin-top:.2rem; font-weight:300; line-height:1.7; }
+    .contact-form { background:var(--glass-bg); backdrop-filter:blur(16px); border:1px solid var(--glass-border); border-radius:4px; padding:2.5rem; }
+    .form-group { margin-bottom:1.4rem; }
+    .form-label { display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:.5rem; }
+    .form-input { width:100%; background:transparent; border:none; border-bottom:1px solid var(--line); padding:.6rem 0; font-family:var(--ff-body); font-size:.9rem; color:var(--ink); transition:border-color .3s; outline:none; }
+    .form-input:focus { border-bottom-color:var(--green); }
+    select.form-input { appearance:none; cursor:pointer; }
+    .form-submit { width:100%; background:var(--green); color:#fff; padding:1rem; font-family:var(--ff-body); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; border:none; border-radius:2px; cursor:pointer; transition:background .3s, transform .3s var(--ease-out); margin-top:.5rem; }
+    .form-submit:hover { background:var(--green-light); transform:translateY(-2px); }
+    /* Map embed */
+    .map-wrap { margin-top:2rem; border-radius:4px; overflow:hidden; box-shadow:var(--shadow-sm); }
+    .map-wrap iframe { width:100%; height:300px; border:0; filter:grayscale(.3); }
+
+    /* ─── WHATSAPP FLOAT ─────────────────────────────── */
+    #wa-btn { position:fixed; bottom:2rem; right:2rem; z-index:800; width:58px; height:58px; background:var(--wa-green); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,.4); transition:transform .35s var(--ease-out), box-shadow .35s; text-decoration:none; }
+    #wa-btn:hover { transform:scale(1.12); box-shadow:0 8px 32px rgba(37,211,102,.5); }
+    #wa-btn svg { width:30px; height:30px; fill:#fff; }
+    .wa-pulse { position:absolute; inset:0; border-radius:50%; background:var(--wa-green); animation:waPulse 2.5s ease-out infinite; }
+    @keyframes waPulse { 0%{transform:scale(1);opacity:.7} 100%{transform:scale(1.7);opacity:0} }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer { background:#383838; color:var(--grey-1); padding:4rem 3rem 2rem; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; }
+    .footer-brand-text { font-size:.82rem; font-weight:300; line-height:1.8; color:var(--grey-1); margin-top:1rem; max-width:280px; }
+    .footer-logo { height:64px; width:auto; opacity:.9; }
+    .footer-col-title { font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; color:var(--beige); margin-bottom:1.2rem; }
+    .footer-links { display:flex; flex-direction:column; gap:.6rem; }
+    .footer-links a { font-size:.83rem; font-weight:300; color:var(--grey-1); transition:color .3s; }
+    .footer-links a:hover { color:var(--beige); }
+    .footer-divider { width:100%; height:1px; background:rgba(255,255,255,.06); margin:3rem 0 1.5rem; }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; font-size:.72rem; color:var(--grey-2); flex-wrap:wrap; gap:1rem; }
+    .footer-socials { display:flex; gap:1rem; }
+    .footer-social { width:34px; height:34px; border:1px solid rgba(255,255,255,.1); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:border-color .3s, color .3s; font-size:.8rem; text-decoration:none; }
+    .footer-social:hover { border-color:var(--green); color:var(--green); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width:1024px) {
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .equipo-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-top { grid-template-columns:1fr 1fr; gap:2rem; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .club-tiers { grid-template-columns:1fr; max-width:480px; margin-left:auto; margin-right:auto; }
+    }
+    @media (max-width:768px) {
+      :root { --nav-h:70px; }
+      section, #sobre, #servicios, #galeria, #equipo, #club, #testimonios, #contacto { padding:4rem 1.5rem; }
+      #stats { padding:2.5rem 1.5rem; }
+      #nav { padding:0 1.5rem; }
+      .sobre-grid { grid-template-columns:1fr; gap:3rem; }
+      .sobre-img-col { order:-1; }
+      .sobre-badge { bottom:auto; top:1rem; left:auto; right:1rem; }
+      .services-grid { grid-template-columns:1fr; }
+      .testi-grid { grid-template-columns:1fr; }
+      .contacto-grid { grid-template-columns:1fr; }
+      .equipo-grid { grid-template-columns:1fr; }
+      .footer-top { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:repeat(2,1fr); }
+      .gallery-item.large { grid-row:span 1; }
+      .video-strip { grid-template-columns:1fr; }
+      .hero-stats { display:none; }
+      .nav-links { display:none; }
+      .nav-toggle { display:flex; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .club-tiers { grid-template-columns:1fr; }
+      .social-bar { flex-direction:column; align-items:flex-start; }
+      .footer-bottom { flex-direction:column; align-items:flex-start; }
+      #wa-btn { bottom:1.5rem; right:1.5rem; width:52px; height:52px; }
+    }
+  </style>
+
+  <!-- Photo backgrounds (defined once) -->
+  <style>
+    .bg-wilf   { background-image:url('images/safe_img_104.jpeg');  background-size:cover; background-position:center 20%; }
+    .bg-wilfre { background-image:url('images/safe_img_105.jpeg'); background-size:cover; background-position:center top; }
+    .bg-novia  { background-image:url('images/safe_img_108.png');  background-size:cover; background-position:center top; }
+    .bg-equipo { background-image:url('images/safe_img_106.png'); background-size:cover; }
+    .bg-salon  { background-image:url('images/safe_img_101.png');  background-size:cover; background-position:center; }
+    /* Service card backgrounds */
+    .svc-maquillaje  { background-image:url('images/safe_img_108.png'); }
+    .svc-corte       { background-image:url('https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=85&auto=format&fit=crop'); }
+    .svc-novias      { background-image:url('images/safe_img_105.jpeg'); }
+    .svc-peinados    { background-image:url('images/safe_img_104.jpeg'); }
+    .svc-manicure    { background-image:url('https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=85&auto=format&fit=crop'); }
+    .svc-tratamientos { background-image:url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=85&auto=format&fit=crop'); }
+    .svc-charlas     { background-image:url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=85&auto=format&fit=crop'); }
+    .svc-especiales  { background-image:url('https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=85&auto=format&fit=crop'); }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" data-cursor-root>
+  <span class="cursor-dot"></span>
+  <span class="cursor-ring"></span>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a id="wa-btn" href="https://wa.me/573167417745?text=Hola,%20quiero%20reservar%20una%20cita%20en%20Wilfredo%20Chac%C3%B3n%20Peluquer%C3%ADas" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <div class="wa-pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- SPLASH -->
+<div id="splash" role="status" aria-label="Cargando">
+  <img class="splash-logo" src="images/safe_img_107.png" alt="W. Wilfredo Chacón Peluquerías" style="width:220px;height:auto;" />
+  <div class="splash-line"></div>
+  <p class="splash-tagline">Arte · Pasión · Excelencia</p>
+</div>
+
+<!-- MOBILE NAV -->
+<nav id="mobile-nav" aria-label="Menú móvil">
+  <a href="#sobre" onclick="closeMobileNav()">Nosotros</a>
+  <a href="#servicios" onclick="closeMobileNav()">Servicios</a>
+  <a href="#galeria" onclick="closeMobileNav()">Galería</a>
+  <a href="#equipo" onclick="closeMobileNav()">Equipo</a>
+  <a href="#club" onclick="closeMobileNav()">Club W.</a>
+  <a href="#contacto" onclick="closeMobileNav()" style="color:var(--green)">Reservar Cita</a>
+</nav>
+
+<!-- NAV -->
+<header id="nav" role="banner">
+  <a href="#" aria-label="Inicio">
+    <img class="nav-logo" src="images/safe_img_107.png" alt="W. Wilfredo Chacón Peluquerías" style="height:68px;width:auto;" />
+  </a>
+  <nav class="nav-links" aria-label="Navegación principal">
+    <a href="#sobre">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#galeria">Galería</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#club">Club W.</a>
+    <a href="#contacto" class="nav-cta">Reservar Cita</a>
+  </nav>
+  <button class="nav-toggle" aria-label="Abrir menú" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section id="hero" role="main">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-color-wash"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-mesh"></div>
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span class="dot"></span>
+      Salón de Lujo · Cali, Colombia · Desde 2004
+    </div>
+    <h1 class="hero-title">
+      Solo tienes que<br>
+      <em>imaginarlo.</em>
+    </h1>
+    <p class="hero-sub">Arte, pasión y dedicación al servicio de tu imagen. Descubre por qué el conocimiento y la experiencia hacen la diferencia.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn btn-primary">Reservar Cita</a>
+      <a href="#servicios" class="btn btn-ghost">Nuestros Servicios</a>
+    </div>
+  </div>
+  <div class="hero-stats" aria-label="Logros">
+    <div>
+      <div class="hero-stat-num" data-count="20">0<span>+</span></div>
+      <div class="hero-stat-label">Años de experiencia</div>
+    </div>
+    <div>
+      <div class="hero-stat-num" data-count="15000">0<span>+</span></div>
+      <div class="hero-stat-label">Clientes satisfechos</div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section id="stats" aria-label="Estadísticas">
+  <div class="section-wrap">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num" data-count="20">0<span>+</span></div>
+        <div class="stat-label">Años de trayectoria</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-num" data-count="15000">0<span>+</span></div>
+        <div class="stat-label">Clientes felices</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-num" data-count="8">0<span></span></div>
+        <div class="stat-label">Servicios especializados</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-num" data-count="2">0<span></span></div>
+        <div class="stat-label">Sedes en Cali</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" aria-labelledby="sobre-title">
+  <div class="section-wrap sobre-grid">
+    <div class="text-col">
+      <p class="section-label reveal">Nuestra Historia</p>
+      <h2 class="section-title reveal reveal-delay-1" id="sobre-title">
+        Consolidando sueños,<br><em>creando historias.</em>
+      </h2>
+      <p class="text-body reveal reveal-delay-2">
+        Todo comenzó en 2004 con una convicción simple: la belleza es un lenguaje, y Wilfredo Chacón quería hablarlo con fluidez. Lo que nació como un sueño personal se convirtió en el salón de referencia del suroccidente colombiano — un espacio donde cada cliente es escuchado, visto y transformado.
+      </p>
+      <p class="text-body reveal reveal-delay-3">
+        Hoy somos más de 20 años de historias escritas en espejos, sillas amarillas y manos expertas. Nuestra misión no cambia: que salgas sintiéndote la mejor versión de ti mismo.
+      </p>
+      <!-- Misión & Visión rediseñadas -->
+      <div class="pillar-grid">
+        <div class="pillar reveal reveal-delay-1">
+          <div class="pillar-icon">✦</div>
+          <div class="pillar-title">Nuestra misión</div>
+          <div class="pillar-text">Hacer que cada visita sea una experiencia que trascienda lo estético — un momento para sentirte presente, cuidado y auténticamente tú.</div>
+        </div>
+        <div class="pillar reveal reveal-delay-2">
+          <div class="pillar-icon">◈</div>
+          <div class="pillar-title">Nuestra visión</div>
+          <div class="pillar-text">Ser el salón que define el estándar de lujo en Colombia, mientras abrimos puertas a jóvenes talentos que sueñan con transformar vidas a través de la belleza.</div>
+        </div>
+        <div class="pillar reveal reveal-delay-3">
+          <div class="pillar-icon">❧</div>
+          <div class="pillar-title">Insumos Premium</div>
+          <div class="pillar-text">Solo lo mejor para tu cabello, piel y uñas. Trabajamos con las marcas más exigentes del mercado internacional.</div>
+        </div>
+        <div class="pillar reveal reveal-delay-4">
+          <div class="pillar-icon">◉</div>
+          <div class="pillar-title">Impacto Social</div>
+          <div class="pillar-text">Capacitamos jóvenes en situación vulnerable y los convertimos en artistas. La belleza también es una herramienta de cambio.</div>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-img-col reveal reveal-delay-2">
+      <div class="sobre-img-wrap bg-wilf"></div>
+      <div class="sobre-badge">
+        <div class="sobre-badge-num">20</div>
+        <div class="sobre-badge-text">años de excelencia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" aria-labelledby="servicios-title">
+  <div class="section-wrap">
+    <p class="section-label reveal">Especialidades</p>
+    <h2 class="section-title light reveal reveal-delay-1" id="servicios-title">
+      Cada servicio,<br><em>una obra de arte.</em>
+    </h2>
+    <div class="services-grid" role="list">
+      <article class="service-card reveal reveal-delay-1" role="listitem">
+        <div class="service-card-bg svc-maquillaje"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-body">
+          <div class="service-card-num">01</div>
+          <div class="service-card-title">Maquillaje</div>
+          <div class="service-card-desc">Técnicas artísticas para resaltar tu belleza natural. Desde looks naturales hasta editoriales de alta moda.</div>
+          <div class="service-card-arrow">Conocer más →</div>
+        </div>
+      </article>
+      <article class="service-card reveal reveal-delay-2" role="listitem">
+        <div class="service-card-bg svc-corte"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-body">
+          <div class="service-card-num">02</div>
+          <div class="service-card-title">Asesoría & Corte</div>
+          <div class="service-card-desc">Diagnóstico personalizado de imagen y corte a medida que refleja tu personalidad y estilo de vida.</div>
+          <div class="service-card-arrow">Conocer más →</div>
+        </div>
+      </article>
+      <article class="service-card reveal reveal-delay-3" role="listitem">
+        <div class="service-card-bg svc-novias"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-body">
+          <div class="service-card-num">03</div>
+          <div class="service-card-title">Novias</div>
+          <div class="service-card-desc">Tu día más especial merece el mejor look. Peinado, maquillaje y asesoría integral para novias únicas.</div>
+          <div class="service-card-arrow">Conocer más →</div>
+        </div>
+      </article>
+      <article class="service-card reveal reveal-delay-4" role="listitem">
+        <div class="service-card-bg svc-peinados"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-body">
+          <div class="service-card-num">04</div>
+          <div class="service-card-title">Peinados</div>
+          <div class="service-card-desc">Desde recogidos de alta costura hasta ondas naturales. Arte en cada hebra de cabello.</div>
+          <div class="service-card-arrow">Conocer más →</div>
+        </div>
+      </article>
+      <article class="service-card reveal reveal-delay-1" role="listitem">
+        <div class="service-card-bg svc-manicure"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-body">
+          <div class="service-card-num">05</div>
+          <div class="service-card-title">Manicure & Pedicure</div>
+          <div class="service-card-desc">Cuidado detallado de manos y pies con productos premium. El lujo está en los detalles.</div>
+          <div class="service-card-arrow">Conocer más →</div>
+        </div>
+      </article>
+      <article class="service-card reveal reveal-delay-2" role="listitem">
+        <div class="service-card-bg svc-tratamientos"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-body">
+          <div class="service-card-num">06</div>
+          <div class="service-card-title">Tratamientos</div>
+          <div class="service-card-desc">Keratinas, hidrataciones profundas y rituales capilares que devuelven vida y brillo a tu cabello.</div>
+          <div class="service-card-arrow">Conocer más →</div>
+        </div>
+      </article>
+      <article class="service-card reveal reveal-delay-3" role="listitem">
+        <div class="service-card-bg svc-charlas"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-body">
+          <div class="service-card-num">07</div>
+          <div class="service-card-title">Charlas Empresariales</div>
+          <div class="service-card-desc">La imagen proyecta poder. Formamos equipos corporativos en lenguaje no verbal e imagen profesional.</div>
+          <div class="service-card-arrow">Conocer más →</div>
+        </div>
+      </article>
+      <article class="service-card reveal reveal-delay-4" role="listitem">
+        <div class="service-card-bg svc-especiales"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-body">
+          <div class="service-card-num">08</div>
+          <div class="service-card-title">Servicios Especiales</div>
+          <div class="service-card-desc">Extensiones, colorimetría avanzada y tratamientos exclusivos para quienes no aceptan lo ordinario.</div>
+          <div class="service-card-arrow">Conocer más →</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Maquillaje Artístico</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Asesoría de Imagen</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Peinados de Alta Costura</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tratamientos Capilares</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Look de Novia</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Club W. · Beneficios Exclusivos</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Salón de Lujo · Cali</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Maquillaje Artístico</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Asesoría de Imagen</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Peinados de Alta Costura</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tratamientos Capilares</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Look de Novia</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Club W. · Beneficios Exclusivos</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Salón de Lujo · Cali</span>
+  </div>
+</div>
+
+<!-- GALERÍA -->
+<section id="galeria" aria-labelledby="galeria-title">
+  <div class="section-wrap">
+    <div class="gallery-head">
+      <div>
+        <p class="section-label reveal">Galería & Videos</p>
+        <h2 class="section-title reveal reveal-delay-1" id="galeria-title">Nuestro trabajo<br><em>habla por sí solo.</em></h2>
+      </div>
+      <a href="https://www.instagram.com/wilfredochacon/" target="_blank" rel="noopener" class="btn btn-primary reveal reveal-delay-2" style="align-self:flex-end">Ver Instagram ↗</a>
+    </div>
+    <div class="gallery-grid" role="list">
+      <div class="gallery-item large bg-wilf reveal" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-tag">Peinado de Novia</span></div>
+      </div>
+      <div class="gallery-item bg-novia reveal reveal-delay-1" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-tag">Maquillaje</span></div>
+      </div>
+      <div class="gallery-item bg-wilfre reveal reveal-delay-2" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-tag">Novias</span></div>
+      </div>
+      <div class="gallery-item bg-salon reveal reveal-delay-1" role="listitem">
+        <div class="gallery-overlay"><span class="gallery-tag">El Salón</span></div>
+      </div>
+      <div class="gallery-item bg-equipo reveal reveal-delay-2" role="listitem" style="background-position:50% center;">
+        <div class="gallery-overlay"><span class="gallery-tag">Nuestro Equipo</span></div>
+      </div>
+    </div>
+    <!-- Videos reales -->
+    <div class="video-strip">
+      <div class="video-card reveal reveal-delay-1">
+        <iframe src="https://www.youtube-nocookie.com/embed/ky9A9b7cgq4?start=10&rel=0&modestbranding=1&enablejsapi=1" title="Wilfredo Chacón — Maquillaje artístico" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="video-card-label">Maquillaje en vivo</div>
+      </div>
+      <div class="video-card reveal reveal-delay-2">
+        <iframe src="https://www.youtube-nocookie.com/embed/dkL9eoawH3Q?start=6&rel=0&modestbranding=1&enablejsapi=1" title="Wilfredo Chacón — Peinado novia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="video-card-label">Tutorial novia</div>
+      </div>
+    </div>
+    <div class="social-bar reveal reveal-delay-3">
+      <div class="social-bar-title">Síguenos en <em style="color:var(--beige)">redes sociales</em></div>
+      <div class="social-bar-links">
+        <a href="https://www.instagram.com/wilfredochacon/" target="_blank" rel="noopener" class="btn btn-ghost" style="color:rgba(255,255,255,.8);font-size:.7rem;padding:.6rem 1.2rem;">◎ Instagram</a>
+        <a href="https://www.facebook.com/wilfredochaconpeluquerias" target="_blank" rel="noopener" class="btn btn-ghost" style="color:rgba(255,255,255,.8);font-size:.7rem;padding:.6rem 1.2rem;">◈ Facebook</a>
+        <a href="https://www.youtube.com/channel/UCuY633Qkvf6ktb9VEwwdg7g" target="_blank" rel="noopener" class="btn btn-ghost" style="color:rgba(255,255,255,.8);font-size:.7rem;padding:.6rem 1.2rem;">▶ YouTube</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo" aria-labelledby="equipo-title">
+  <div class="section-wrap">
+    <p class="section-label reveal">Nuestro Equipo</p>
+    <h2 class="section-title reveal reveal-delay-1" id="equipo-title">Talento que<br><em>transforma.</em></h2>
+    <div class="equipo-grid" role="list">
+      <div class="equipo-card reveal reveal-delay-1" role="listitem">
+        <div class="equipo-card-img">
+          <img src="images/safe_img_100.jpeg" alt="Wilfredo Chacón — Director Artístico & Fundador" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+        </div>
+        <div class="equipo-card-body">
+          <div class="equipo-card-name">Wilfredo Chacón</div>
+          <div class="equipo-card-role">Director Artístico & Fundador</div>
+          <div class="equipo-card-bio">Más de 20 años transformando la imagen de Colombia. Referente del sector belleza en el suroccidente colombiano y formador de nuevos talentos.</div>
+        </div>
+      </div>
+      <div class="equipo-card reveal reveal-delay-2" role="listitem">
+        <div class="equipo-card-img">
+          <img src="images/safe_img_102.jpeg" alt="Estilista W. — Director de Imagen" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+        </div>
+        <div class="equipo-card-body">
+          <div class="equipo-card-name">Estilistas W.</div>
+          <div class="equipo-card-role">Directores de Imagen</div>
+          <div class="equipo-card-bio">Artistas con formación internacional especializados en colorimetría, corte y peinados de alta costura para novias y eventos.</div>
+        </div>
+      </div>
+      <div class="equipo-card reveal reveal-delay-3" role="listitem">
+        <div class="equipo-card-img">
+          <img src="images/safe_img_103.jpeg" alt="Maquillador W. — Artista de Maquillaje" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+        </div>
+        <div class="equipo-card-body">
+          <div class="equipo-card-name">Maquilladores</div>
+          <div class="equipo-card-role">Maquillaje Artístico</div>
+          <div class="equipo-card-bio">Expertos en maquillaje artístico y de fantasía con más de 10 años creando looks únicos para novias, quinceañeras y eventos especiales.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUB W -->
+<section id="club" aria-labelledby="club-title">
+  <div class="club-inner">
+    <p class="section-label reveal">Programa de Fidelización</p>
+    <h2 class="section-title light reveal reveal-delay-1" id="club-title">Club W.<br><em>La experiencia premium.</em></h2>
+    <p class="club-desc reveal reveal-delay-2">Únete a nuestra comunidad exclusiva. Tres niveles diseñados para quienes viven la belleza como un estilo de vida.</p>
+    <div class="club-tiers">
+      <div class="club-tier silver reveal reveal-delay-1">
+        <div class="club-tier-badge">Plata</div>
+        <div class="club-tier-name">Miembro Silver</div>
+        <div class="club-tier-price">Membresía gratuita · Registro online</div>
+        <div class="club-tier-benefits">
+          <div class="club-tier-benefit">10% descuento en todos los servicios</div>
+          <div class="club-tier-benefit">Acceso a promociones exclusivas</div>
+          <div class="club-tier-benefit">Boletín de tendencias mensual</div>
+          <div class="club-tier-benefit">Reservas con 24h de anticipación</div>
+        </div>
+      </div>
+      <div class="club-tier gold reveal reveal-delay-2">
+        <div class="club-tier-badge">★ Gold</div>
+        <div class="club-tier-name">Miembro Gold</div>
+        <div class="club-tier-price">Acumulando 5 visitas al año</div>
+        <div class="club-tier-benefits">
+          <div class="club-tier-benefit">15% descuento permanente</div>
+          <div class="club-tier-benefit">Prioridad en agenda y cancelaciones</div>
+          <div class="club-tier-benefit">Regalo de cumpleaños sorpresa</div>
+          <div class="club-tier-benefit">Invitación a eventos del salón</div>
+          <div class="club-tier-benefit">Consulta de imagen gratuita semestral</div>
+        </div>
+      </div>
+      <div class="club-tier platinum reveal reveal-delay-3">
+        <div class="club-tier-badge">✦ Platinum</div>
+        <div class="club-tier-name">Miembro Platinum</div>
+        <div class="club-tier-price">Acumulando 12 visitas al año</div>
+        <div class="club-tier-benefits">
+          <div class="club-tier-benefit">20% descuento en todos los servicios</div>
+          <div class="club-tier-benefit">Acceso VIP a nuevos tratamientos</div>
+          <div class="club-tier-benefit">Servicio a domicilio con tarifa preferencial</div>
+          <div class="club-tier-benefit">Sesión fotográfica profesional anual</div>
+          <div class="club-tier-benefit">Línea directa con Wilfredo</div>
+        </div>
+      </div>
+    </div>
+    <div class="club-cta reveal reveal-delay-4">
+      <a href="#contacto" class="btn btn-primary" style="display:inline-flex;">Quiero ser miembro</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios" aria-labelledby="testi-title">
+  <div class="section-wrap">
+    <p class="section-label reveal">Lo que dicen</p>
+    <h2 class="section-title reveal reveal-delay-1" id="testi-title">Clientes que<br><em>vuelven siempre.</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Wilfredo y su equipo son increíbles. Llegué sin saber exactamente qué quería y salí con el look perfecto para mi boda. Sin duda el mejor salón de Cali.</p>
+        <div class="testi-author">— María Fernanda G.</div>
+        <div class="testi-source">Novia 2023 · Google ★★★★★</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">El nivel de profesionalismo es incomparable. Cada visita es una experiencia, no solo un servicio. El ambiente, la calidad y la atención lo dicen todo.</p>
+        <div class="testi-author">— Carolina B.</div>
+        <div class="testi-source">Miembro Club W. Gold · Cali</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Las charlas empresariales de Wilfredo transformaron la imagen de todo mi equipo. Conocimiento profundo del impacto de la imagen personal en los negocios.</p>
+        <div class="testi-author">— Andrés M.</div>
+        <div class="testi-source">Director Empresarial · Cali</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" aria-labelledby="contacto-title">
+  <div class="section-wrap">
+    <div class="contacto-grid">
+      <div>
+        <p class="section-label reveal">Reserva tu Cita</p>
+        <h2 class="section-title reveal reveal-delay-1" id="contacto-title">Empieza tu<br><em>transformación.</em></h2>
+        <div class="contact-info-item reveal reveal-delay-2">
+          <div class="contact-info-icon">☎</div>
+          <div>
+            <div class="contact-info-label">Teléfonos</div>
+            <div class="contact-info-value">
+              <a href="tel:+573167417745">(+57) 316 741 7745</a><br>
+              <a href="tel:+573178162096">(+57) 317 816 2096</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-2">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <div class="contact-info-label">Sede Norte</div>
+            <div class="contact-info-value">Av. 7N #25N-157 · Cali, Valle del Cauca<br><span style="font-size:.78rem;color:var(--ink-mute);">Tel: (032) 396 7196</span></div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-3">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <div class="contact-info-label">Sede Sur</div>
+            <div class="contact-info-value">C.C. Jardín Plaza Local 3 · Cali<br><span style="font-size:.78rem;color:var(--ink-mute);">Tel: (032) 324 7091</span></div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-4">
+          <div class="contact-info-icon">🕐</div>
+          <div>
+            <div class="contact-info-label">Horario</div>
+            <div class="contact-info-value">Lun–Sáb: 9:00 am – 7:00 pm<br>Dom: 10:00 am – 4:00 pm</div>
+          </div>
+        </div>
+        <!-- Google Maps - Sede Norte -->
+        <div class="map-wrap reveal reveal-delay-5">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.3!2d-76.534!3d3.461!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30a6f5c4d!2sAv.+7N+%2325N-157%2C+Cali!5e0!3m2!1ses!2sco!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wilfredo Chacón Sede Norte Cali"></iframe>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay-2">
+        <h3 style="font-family:var(--ff-display);font-weight:300;font-size:1.6rem;margin-bottom:1.5rem;color:var(--ink);">Solicitar cita</h3>
+        <div class="form-group">
+          <label class="form-label" for="f-nombre">Nombre completo</label>
+          <input class="form-input" type="text" id="f-nombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-telefono">Teléfono / WhatsApp</label>
+          <input class="form-input" type="tel" id="f-telefono" placeholder="+57 300 000 0000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-sede">Sede</label>
+          <select class="form-input" id="f-sede">
+            <option value="">Selecciona sede</option>
+            <option>Norte — Av. 7N #25N-157</option>
+            <option>Sur — C.C. Jardín Plaza</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-servicio">Servicio de interés</label>
+          <select class="form-input" id="f-servicio">
+            <option value="">Selecciona un servicio</option>
+            <option>Maquillaje</option>
+            <option>Asesoría & Corte</option>
+            <option>Novias</option>
+            <option>Peinados</option>
+            <option>Manicure & Pedicure</option>
+            <option>Tratamientos de Belleza</option>
+            <option>Charlas Empresariales</option>
+            <option>Servicios Especiales</option>
+            <option>Club W. — Membresía</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-mensaje">¿Algo que debamos saber?</label>
+          <input class="form-input" type="text" id="f-mensaje" placeholder="Cuéntanos tu idea..." />
+        </div>
+        <button class="form-submit" id="formSubmit">Solicitar Cita</button>
+        <div id="formMsg" style="display:none;margin-top:1rem;font-size:.88rem;color:var(--green);text-align:center;font-family:var(--ff-display);font-style:italic;">
+          ✓ Solicitud recibida. Te contactamos muy pronto.
+        </div>
+        <p style="margin-top:1rem;font-size:.75rem;color:var(--ink-mute);text-align:center;">O escríbenos directo por <a href="https://wa.me/573167417745" target="_blank" style="color:var(--green);text-decoration:underline;">WhatsApp</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="section-wrap footer-top">
+    <div>
+      <img class="footer-logo" src="images/safe_img_107.png" alt="W. Wilfredo Chacón" style="height:64px;width:auto;opacity:.9;" />
+      <p class="footer-brand-text">Arte, pasión y dedicación al servicio de tu imagen. Salón de lujo en Cali desde 2004.<br><br>Somos más que una peluquería —<br>somos Grupo W.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Servicios</div>
+      <div class="footer-links">
+        <a href="#servicios">Maquillaje</a>
+        <a href="#servicios">Asesoría & Corte</a>
+        <a href="#servicios">Novias</a>
+        <a href="#servicios">Peinados</a>
+        <a href="#servicios">Tratamientos</a>
+        <a href="#servicios">Manicure & Pedicure</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navegación</div>
+      <div class="footer-links">
+        <a href="#sobre">Nosotros</a>
+        <a href="#galeria">Galería</a>
+        <a href="#equipo">Nuestro Equipo</a>
+        <a href="#club">Club W.</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Sedes</div>
+      <div class="footer-links">
+        <a href="tel:+573167417745">(+57) 316 741 7745</a>
+        <a href="tel:+573178162096">(+57) 317 816 2096</a>
+        <a href="mailto:recepcionnorte@wilfredochaconpeluquerias.com" style="font-size:.75rem;">recepcionnorte@wilfredo...</a>
+        <a style="color:var(--grey-2);font-size:.78rem;margin-top:.4rem;">Norte: Av. 7N #25N-157</a>
+        <a style="color:var(--grey-2);font-size:.78rem;">Sur: C.C. Jardín Plaza L3</a>
+      </div>
+    </div>
+  </div>
+  <div class="section-wrap">
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>© 2024 W. Wilfredo Chacón Peluquerías · Cali, Colombia</span>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/wilfredochacon/" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+        <a href="https://www.facebook.com/wilfredochaconpeluquerias" class="footer-social" target="_blank" rel="noopener" aria-label="Facebook">◈</a>
+        <a href="https://www.youtube.com/channel/UCuY633Qkvf6ktb9VEwwdg7g" class="footer-social" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+        <a href="https://wa.me/573167417745" class="footer-social" target="_blank" rel="noopener" aria-label="WhatsApp" style="color:var(--wa-green);">✆</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  function safe(fn, name) { try { fn(); } catch (e) { console.warn("[" + name + "]", e); } }
+
+  /* SPLASH */
+  function initSplash() {
+    var splash = document.getElementById("splash");
+    if (!splash) return;
+    setTimeout(function () {
+      splash.style.opacity = "0";
+      splash.style.pointerEvents = "none";
+      setTimeout(function () { splash.style.display = "none"; }, 500);
+    }, 3800);
+  }
+
+  /* NAV */
+  function initNav() {
+    var nav = document.getElementById("nav");
+    if (!nav) return;
+    function onScroll() {
+      nav.classList[window.scrollY > 40 ? "add" : "remove"]("scrolled");
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* REVEALS */
+  function initReveals() {
+    var els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(function (el) { io.observe(el); });
+    setTimeout(function () {
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) { el.classList.add("is-visible"); });
+    }, 6000);
+  }
+
+  /* COUNT-UP ANIMATION */
+  function initCounters() {
+    var counters = document.querySelectorAll("[data-count]");
+    if (!counters.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var target = parseInt(el.getAttribute("data-count"));
+        var suffix = el.querySelector("span") ? el.querySelector("span").outerHTML : "";
+        var duration = 1800;
+        var start = performance.now();
+        function update(now) {
+          var elapsed = now - start;
+          var progress = Math.min(elapsed / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var current = Math.floor(eased * target);
+          var display = target >= 1000 ? (current >= 1000 ? Math.floor(current/1000) + "k" : current) : current;
+          el.innerHTML = display + suffix;
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    counters.forEach(function (el) { io.observe(el); });
+  }
+
+  /* CURSOR */
+  function initCursor() {
+    var root = document.querySelector("[data-cursor-root]");
+    if (!root || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.documentElement.classList.add("has-cursor");
+    var ring = root.querySelector(".cursor-ring"), dot = root.querySelector(".cursor-dot");
+    var tx = 0, ty = 0, rx = 0, ry = 0, firstMove = false;
+    window.addEventListener("mousemove", function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (dot) dot.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
+      if (!firstMove) { firstMove = true; rx = tx; ry = ty; if (ring) ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)"; root.classList.add("is-ready"); }
+    }, { passive: true });
+    (function tick() {
+      rx += (tx - rx) * 0.16; ry += (ty - ry) * 0.16;
+      if (ring) ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+      requestAnimationFrame(tick);
+    })();
+    var HOVER = ".service-card, .gallery-item, .equipo-card, .club-tier, .btn, a[href], button";
+    document.addEventListener("mouseover", function (e) { if (e.target.closest(HOVER)) root.classList.add("is-interactive"); });
+    document.addEventListener("mouseout",  function (e) { if (e.target.closest(HOVER) && !e.relatedTarget?.closest?.(HOVER)) root.classList.remove("is-interactive"); });
+  }
+
+  /* SMOOTH ANCHORS */
+  function initAnchors() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
+    });
+  }
+
+  /* FORM */
+  function initForm() {
+    var btn = document.getElementById("formSubmit"), msg = document.getElementById("formMsg");
+    if (!btn || !msg) return;
+    btn.addEventListener("click", function () {
+      var nombre = document.getElementById("f-nombre");
+      if (!nombre || !nombre.value.trim()) { nombre && nombre.focus(); return; }
+      btn.textContent = "Enviando..."; btn.style.opacity = ".7";
+      setTimeout(function () { btn.style.display = "none"; msg.style.display = "block"; }, 1200);
+    });
+  }
+
+  /* MOBILE NAV */
+  window.toggleMobileNav = function () { var n = document.getElementById("mobile-nav"); if (n) n.classList.toggle("open"); };
+  window.closeMobileNav  = function () { var n = document.getElementById("mobile-nav"); if (n) n.classList.remove("open"); };
+
+  /* HERO PARALLAX - subtle */
+  function initParallax() {
+    var bg = document.getElementById("heroBg");
+    if (!bg) return;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY;
+      bg.style.transform = "translateY(" + (y * 0.28) + "px)";
+    }, { passive: true });
+  }
+
+  function boot() {
+    safe(initSplash,   "splash");
+    safe(initNav,      "nav");
+    safe(initReveals,  "reveals");
+    safe(initCounters, "counters");
+    safe(initCursor,   "cursor");
+    safe(initAnchors,  "anchors");
+    safe(initForm,     "form");
+    safe(initParallax, "parallax");
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
